@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shahana S — Frontend Web Developer</title>
+    <meta name="description" content="Portfolio of Shahana S, Frontend Web Developer specializing in HTML & CSS." />
+
+    <style>
+      :root {
+        --bg: #0a0f14;
+        --fg: #e6f1ff;
+        --muted: #94a3b8;
+        --primary: #22d3ee;
+        --accent: #a3ff12;
+        --radius: 14px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      img, svg { display: block; max-width: 100%; height: auto; }
+      a { color: inherit; text-decoration: none; }
+      ul { margin: 0; padding-left: 1.25rem; }
+      li { margin: 0.25rem 0; }
+
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        line-height: 1.6;
+        background: var(--bg);
+        color: var(--fg);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      code, .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: linear-gradient(to bottom, rgba(10,15,20,0.9), rgba(10,15,20,0.75));
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .brand-dot {
+        width: 10px; height: 10px; border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(163,255,18,0.5);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.35rem 0.6rem;
+        border-radius: 8px;
+        transition: color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      }
+      .nav-links a:hover, .nav-links a:focus-visible {
+        color: var(--fg);
+        background: rgba(34, 211, 238, 0.1);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(34,211,238,0.25);
+      }
+
+      .neon {
+        color: var(--fg);
+        text-shadow: 0 0 6px rgba(34,211,238,0.5),
+                     0 0 18px rgba(34,211,238,0.35),
+                     0 0 36px rgba(34,211,238,0.25);
+      }
+      .neon-accent {
+        color: var(--accent);
+        text-shadow: 0 0 6px rgba(163,255,18,0.6),
+                     0 0 18px rgba(163,255,18,0.4);
+      }
+
+      .hero {
+        padding: 3rem 0 2.25rem;
+        display: grid;
+        gap: 1.25rem;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0;
+        line-height: 1.15;
+        letter-spacing: 0.4px;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: clamp(1rem, 2.2vw, 1.125rem);
+        margin: 0.25rem 0 0.75rem;
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(34,211,238,0.35);
+        color: var(--fg);
+        background: rgba(34,211,238,0.06);
+        transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        transform: translateY(-1px);
+        border-color: rgba(34,211,238,0.6);
+        background: rgba(34,211,238,0.1);
+        box-shadow: 0 0 12px rgba(34,211,238,0.35),
+                    inset 0 0 12px rgba(34,211,238,0.08);
+        outline: none;
+      }
+      .btn.accent {
+        border-color: rgba(163,255,18,0.5);
+        background: rgba(163,255,18,0.06);
+      }
+      .btn.accent:hover,
+      .btn.accent:focus-visible {
+        border-color: rgba(163,255,18,0.75);
+        background: rgba(163,255,18,0.1);
+        box-shadow: 0 0 12px rgba(163,255,18,0.35),
+                    inset 0 0 12px rgba(163,255,18,0.08);
+      }
+      .btn svg {
+        width: 18px; height: 18px;
+        filter: drop-shadow(0 0 6px rgba(34,211,238,0.35));
+      }
+
+      section {
+        padding: 1.25rem 0 0.25rem;
+      }
+      .section-title {
+        font-size: 1rem;
+        letter-spacing: 1px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+      }
+      .card {
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+        padding: 1rem;
+      }
+
+      .about {
+        display: grid;
+        gap: 0.75rem;
+        color: var(--fg);
+      }
+      .about p { margin: 0; }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .skill {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .skill h3 { margin: 0; font-size: 1rem; }
+      .skill ul { margin: 0.25rem 0 0; }
+      .skill svg {
+        width: 24px; height: 24px;
+        color: var(--primary);
+        filter: drop-shadow(0 0 6px rgba(34,211,238,0.35));
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .project-card {
+        border: 1px solid rgba(34,211,238,0.35);
+        border-radius: var(--radius);
+        background: rgba(34,211,238,0.03);
+        padding: 1rem;
+        transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease, background-color 120ms ease;
+      }
+      .project-card:hover,
+      .project-card:focus-within {
+        transform: translateY(-1px);
+        border-color: rgba(34,211,238,0.6);
+        background: rgba(34,211,238,0.06);
+        box-shadow: 0 0 12px rgba(34,211,238,0.25),
+                    inset 0 0 12px rgba(34,211,238,0.05);
+      }
+      .project-title {
+        margin: 0 0 0.25rem;
+        font-weight: 600;
+      }
+      .project-meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+
+      footer {
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      @media (min-width: 720px) {
+        .hero { padding: 4rem 0 2.5rem; }
+        .skills-grid { grid-template-columns: 1fr 1fr; }
+        .projects-grid { grid-template-columns: 1fr 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand neon" href="#top" aria-label="Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Shahana&nbsp;S</span>
+        </a>
+       
+      </div>
+    </header>
+
+    <main id="top" class="container" role="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="intro">
+        <h1 id="intro" class="neon">Frontend Web Developer</h1>
+        <p class="subtitle">Specializing in HTML &amp; CSS — building clean, responsive user interfaces.</p>
+        <div class="cta">
+          <a class="btn" href="https://www.linkedin.com/in/shahana-s-73a916342" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.84-2.2 3.79-2.2 4.05 0 4.8 2.67 4.8 6.14V24h-4v-7.1c0-1.7-.03-3.89-2.37-3.89-2.37 0-2.73 1.85-2.73 3.77V24h-4V8z"/>
+            </svg>
+            LinkedIn
+          </a>
+          <a class="btn accent" href="mailto:shahanadas16@gmail.com" aria-label="Compose email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/>
+            </svg>
+            Email Me
+          </a>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title mono">About</h2>
+        <div class="card about">
+          <p>
+            Worked as an intern at <span class="neon-accent">Izeon Innovative Pvt. Limited</span> for 15 days as a
+            Frontend Web Developer using <strong>HTML &amp; CSS</strong>, gaining practical experience by replicating projects
+            and building clean, responsive pages.
+          </p>
+          <p class="muted">Focused on accessible, mobile-first interfaces with maintainable, semantic markup and modern CSS.</p>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title" class="section-title mono">Skills</h2>
+        <div class="skills-grid">
+          <div class="card skill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 4H4v16h4v-2H6V6h2V4Zm12 0h-4v2h2v12h-2v2h4V4ZM9.41 16 8 14.59 10.59 12 8 9.41 9.41 8 13.41 12 9.41 16Zm5.18 0L10.59 12l3.99-4L16 9.41 13.41 12 16 14.59 14.59 16Z"/></svg>
+            <div>
+              <h3 class="neon">Core Web</h3>
+              <ul><li>HTML</li><li>CSS</li></ul>
+            </div>
+          </div>
+
+          <div class="card skill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.59 16.34 3.25 11l5.34-5.34L10 7.06 6.06 11 10 14.94l-1.41 1.4Zm6.82 0L14 14.94 17.94 11 14 7.06l1.41-1.4L20.75 11l-5.34 5.34Z"/></svg>
+            <div>
+              <h3 class="neon">Programming Languages</h3>
+              <ul><li>Python</li><li>C Language</li></ul>
+            </div>
+          </div>
+
+          <div class="card skill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6v6H9V3Zm0 12h6v6H9v-6ZM3 9h6v6H3V9Zm12 0h6v6h-6V9Z"/></svg>
+            <div>
+              <h3 class="neon">Visual Programming</h3>
+              <ul><li>Scratch</li></ul>
+            </div>
+          </div>
+
+          <div class="card skill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3c-4.97 0-9 1.79-9 4v10c0 2.21 4.03 4 9 4s9-1.79 9-4V7c0-2.21-4.03-4-9-4Zm0 2c3.87 0 7 .9 7 2s-3.13 2-7 2-7-.9-7-2 .13-2 7-2Zm0 6c3.87 0 7-.9 7-2v2c0 1.1-3.13 2-7 2s-7-.9-7-2V9c0 1.1 3.13 2 7 2Zm0 4c3.87 0 7-.9 7-2v2c0 1.1-3.13 2-7 2s-7-.9-7-2v-2c0 1.1 3.13 2 7 2Z"/></svg>
+            <div>
+              <h3 class="neon">Database Systems</h3>
+              <ul><li>SQL</li></ul>
+            </div>
+          </div>
+
+          
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>About Me</h2>
+      <p>
+        Hi, I'm <strong>Shahana S</strong> — a passionate
+        <span class="highlight">Frontend Web Developer</span>
+        specializing in <strong>HTML &amp; CSS</strong>. I love crafting
+        responsive, user-friendly interfaces with clean and minimal designs.
+      </p>
+    </section>
+
+    <section class="section" href=>
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Netflix Clone</h3>
+          
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer>
+    <p>© 2025 Shahana S — Built using HTML &amp; CSS</p>
+  </footer>
+</body>
+</html>
